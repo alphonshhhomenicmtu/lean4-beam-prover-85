@@ -1,0 +1,83 @@
+name: Track 6.3 Lean 4 Prover CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  linux-lean4-and-python:
+    name: Linux x86_64 Lean 4.36.0 (elan) + Py${{ matrix.python-version }} (22 pytest + 85-thm)
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Cache elan Lean 4.36.0 toolchain
+        uses: actions/cache@v4
+        with:
+          path: ~/.elan
+          key: elan-lean4-v4.36.0-${{ runner.os }}-${{ runner.arch }}
+
+      - name: Install elan & Lean 4.36.0 toolchain (with fallback to latest stable)
+        run: |
+          if [ ! -x "$HOME/.elan/bin/elan" ]; then
+            curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+              | sh -s -- -y --no-modify-path --default-toolchain none
+          fi
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.36.0 || elan toolchain install stable
+          elan default leanprover/lean4:v4.36.0 || elan default stable
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          if [ -d "$HOME/.elan/toolchains/leanprover--lean4---v4.36.0/bin" ]; then
+            echo "$HOME/.elan/toolchains/leanprover--lean4---v4.36.0/bin" >> "$GITHUB_PATH"
+          fi
+          lean --version
+
+      - name: Install test dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "pytest>=7.0"
+
+      - name: Run standalone verify_all.sh (hygiene + 22 live-Lean pytest + 85-theorem kernel audit)
+        env:
+          PYTHON_BIN: python
+          OMP_NUM_THREADS: "1"
+        run: bash verify_all.sh
+
+  secret-and-license-gate:
+    name: Secret Scan & Apache-2.0 License Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify verbatim Apache-2.0 LICENSE
+        run: |
+          echo "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4  LICENSE" | sha256sum -c -
+
+      - name: Scan for leaked secrets with gitleaks
+        run: |
+          GITLEAKS_VER="8.24.2"
+          curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VER}/gitleaks_${GITLEAKS_VER}_linux_x64.tar.gz" \
+            | tar -xz -C /tmp gitleaks
+          /tmp/gitleaks detect --no-git --redact --source . --exit-code 1

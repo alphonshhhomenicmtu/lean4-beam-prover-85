@@ -1,0 +1,83 @@
+"""Lean 4.36.0 Pro: 60-theorem pure-Lean benchmark, hardened kernel verifier, and parallel beam proof search."""
+
+from src.lean4_pro.goal_parser import (
+    ALLOWED_STANDARD_AXIOMS,
+    GoalBlock,
+    Hypothesis,
+    ParsedCompilerFeedback,
+    RichDiagnostic,
+    parse_axioms_output,
+    parse_compiler_feedback,
+    parse_goal_blocks,
+)
+from src.lean4_pro.llm_proposer import (
+    OpenAICompatibleTacticProposer,
+    TacticProposer,
+    extract_proof_bodies_from_llm_reply,
+)
+from src.lean4_pro.search_engine import (
+    SearchStep,
+    SearchTrajectory,
+    VisibleContext,
+    export_pro_grpo_jsonl,
+    export_pro_sharegpt_jsonl,
+    extract_visible_context,
+    format_compiler_feedback_prompt,
+    solve_batch_parallel,
+    solve_best_first_beam,
+    solve_multiturn_repair,
+    solve_single_shot,
+)
+from src.lean4_pro.theorem_suite import (
+    DOMAINS,
+    TheoremPrompt,
+    TheoremSpec,
+    build_60_theorem_suite,
+    build_85_theorem_suite,
+    get_split_theorems,
+    get_split_theorems_85,
+)
+from src.lean4_pro.verifier import (
+    HardenedLean4Verifier,
+    ProVerificationResult,
+    compute_shaped_reward,
+    extract_theorem_name,
+    strict_anti_cheat_scan,
+)
+
+__all__ = [
+    "ALLOWED_STANDARD_AXIOMS",
+    "DOMAINS",
+    "GoalBlock",
+    "HardenedLean4Verifier",
+    "Hypothesis",
+    "OpenAICompatibleTacticProposer",
+    "ParsedCompilerFeedback",
+    "ProVerificationResult",
+    "RichDiagnostic",
+    "SearchStep",
+    "SearchTrajectory",
+    "TacticProposer",
+    "TheoremPrompt",
+    "TheoremSpec",
+    "VisibleContext",
+    "build_60_theorem_suite",
+    "build_85_theorem_suite",
+    "compute_shaped_reward",
+    "export_pro_grpo_jsonl",
+    "export_pro_sharegpt_jsonl",
+    "extract_proof_bodies_from_llm_reply",
+    "extract_theorem_name",
+    "extract_visible_context",
+    "format_compiler_feedback_prompt",
+    "get_split_theorems",
+    "get_split_theorems_85",
+    "parse_axioms_output",
+    "parse_compiler_feedback",
+    "parse_goal_blocks",
+    "solve_batch_parallel",
+    "solve_best_first_beam",
+    "solve_multiturn_repair",
+    "solve_single_shot",
+    "strict_anti_cheat_scan",
+]

@@ -1,0 +1,567 @@
+{
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "suite_size": 85,
+  "n_theorems": 85,
+  "n_train": 50,
+  "n_test_ood": 35,
+  "domains": {
+    "logic": 17,
+    "nat_induction": 17,
+    "number_theory": 17,
+    "list_ds": 17,
+    "order_ineq": 17
+  },
+  "strategies": {
+    "single_shot": {
+      "wall_s": 5.61,
+      "overall": {
+        "n": 85,
+        "pass_at_1": 10,
+        "pass_at_1_rate": 0.1176,
+        "avg_evals": 1.0,
+        "goal_cache_pruned": 0
+      },
+      "train": {
+        "n": 50,
+        "pass_at_1": 5,
+        "pass_at_1_rate": 0.1,
+        "avg_evals": 1.0,
+        "goal_cache_pruned": 0
+      },
+      "test_ood": {
+        "n": 35,
+        "pass_at_1": 5,
+        "pass_at_1_rate": 0.1429,
+        "avg_evals": 1.0,
+        "goal_cache_pruned": 0
+      },
+      "by_domain": {
+        "logic": {
+          "n": 17,
+          "pass_at_1": 2,
+          "pass_at_1_rate": 0.1176,
+          "avg_evals": 1.0,
+          "goal_cache_pruned": 0
+        },
+        "nat_induction": {
+          "n": 17,
+          "pass_at_1": 2,
+          "pass_at_1_rate": 0.1176,
+          "avg_evals": 1.0,
+          "goal_cache_pruned": 0
+        },
+        "number_theory": {
+          "n": 17,
+          "pass_at_1": 2,
+          "pass_at_1_rate": 0.1176,
+          "avg_evals": 1.0,
+          "goal_cache_pruned": 0
+        },
+        "list_ds": {
+          "n": 17,
+          "pass_at_1": 2,
+          "pass_at_1_rate": 0.1176,
+          "avg_evals": 1.0,
+          "goal_cache_pruned": 0
+        },
+        "order_ineq": {
+          "n": 17,
+          "pass_at_1": 2,
+          "pass_at_1_rate": 0.1176,
+          "avg_evals": 1.0,
+          "goal_cache_pruned": 0
+        }
+      },
+      "proof_tree_telemetry": {
+        "total_proof_tree_nodes_evaluated": 85,
+        "solved_count": 10,
+        "standard_axiom_certified": 10,
+        "avg_search_depth": 0.0,
+        "max_search_depth": 0,
+        "avg_tactic_clauses": 1.0,
+        "max_tactic_clauses": 1,
+        "avg_branching_factor": 0.0,
+        "goal_cache_pruned": 0,
+        "solved_depth_histogram": {
+          "depth_0": 10
+        },
+        "solved_eval_histogram": {
+          "eval_1": 10
+        },
+        "tactic_family_counts": {
+          "direct_initial": 10
+        }
+      },
+      "unsolved_ids": [
+        "logic_02",
+        "logic_03",
+        "logic_04",
+        "logic_05",
+        "logic_06",
+        "logic_07",
+        "logic_09",
+        "logic_10",
+        "logic_11",
+        "logic_12",
+        "nat_02",
+        "nat_03",
+        "nat_04",
+        "nat_05",
+        "nat_06",
+        "nat_07",
+        "nat_08",
+        "nat_10",
+        "nat_11",
+        "nat_12",
+        "nt_02",
+        "nt_03",
+        "nt_04",
+        "nt_05",
+        "nt_06",
+        "nt_07",
+        "nt_09",
+        "nt_10",
+        "nt_11",
+        "nt_12",
+        "ds_02",
+        "ds_03",
+        "ds_04",
+        "ds_05",
+        "ds_06",
+        "ds_07",
+        "ds_09",
+        "ds_10",
+        "ds_11",
+        "ds_12",
+        "ord_02",
+        "ord_03",
+        "ord_04",
+        "ord_05",
+        "ord_06",
+        "ord_07",
+        "ord_09",
+        "ord_10",
+        "ord_11",
+        "ord_12",
+        "logic_13",
+        "logic_14",
+        "logic_15",
+        "logic_16",
+        "logic_17",
+        "nat_13",
+        "nat_14",
+        "nat_15",
+        "nat_16",
+        "nat_17",
+        "nt_13",
+        "nt_14",
+        "nt_15",
+        "nt_16",
+        "nt_17",
+        "ds_13",
+        "ds_14",
+        "ds_15",
+        "ds_16",
+        "ds_17",
+        "ord_13",
+        "ord_14",
+        "ord_15",
+        "ord_16",
+        "ord_17"
+      ]
+    },
+    "multiturn_repair": {
+      "wall_s": 11.63,
+      "overall": {
+        "n": 85,
+        "pass_at_1": 10,
+        "pass_at_1_rate": 0.1176,
+        "avg_evals": 2.89,
+        "goal_cache_pruned": 0,
+        "pass_at_4": 43,
+        "pass_at_4_rate": 0.5059
+      },
+      "train": {
+        "n": 50,
+        "pass_at_1": 5,
+        "pass_at_1_rate": 0.1,
+        "avg_evals": 2.8,
+        "goal_cache_pruned": 0,
+        "pass_at_4": 29,
+        "pass_at_4_rate": 0.58
+      },
+      "test_ood": {
+        "n": 35,
+        "pass_at_1": 5,
+        "pass_at_1_rate": 0.1429,
+        "avg_evals": 3.03,
+        "goal_cache_pruned": 0,
+        "pass_at_4": 14,
+        "pass_at_4_rate": 0.4
+      },
+      "by_domain": {
+        "logic": {
+          "n": 17,
+          "pass_at_1": 2,
+          "pass_at_1_rate": 0.1176,
+          "avg_evals": 2.53,
+          "goal_cache_pruned": 0,
+          "pass_at_4": 10,
+          "pass_at_4_rate": 0.5882
+        },
+        "nat_induction": {
+          "n": 17,
+          "pass_at_1": 2,
+          "pass_at_1_rate": 0.1176,
+          "avg_evals": 3.41,
+          "goal_cache_pruned": 0,
+          "pass_at_4": 4,
+          "pass_at_4_rate": 0.2353
+        },
+        "number_theory": {
+          "n": 17,
+          "pass_at_1": 2,
+          "pass_at_1_rate": 0.1176,
+          "avg_evals": 2.71,
+          "goal_cache_pruned": 0,
+          "pass_at_4": 10,
+          "pass_at_4_rate": 0.5882
+        },
+        "list_ds": {
+          "n": 17,
+          "pass_at_1": 2,
+          "pass_at_1_rate": 0.1176,
+          "avg_evals": 3.24,
+          "goal_cache_pruned": 0,
+          "pass_at_4": 8,
+          "pass_at_4_rate": 0.4706
+        },
+        "order_ineq": {
+          "n": 17,
+          "pass_at_1": 2,
+          "pass_at_1_rate": 0.1176,
+          "avg_evals": 2.59,
+          "goal_cache_pruned": 0,
+          "pass_at_4": 11,
+          "pass_at_4_rate": 0.6471
+        }
+      },
+      "proof_tree_telemetry": {
+        "total_proof_tree_nodes_evaluated": 246,
+        "solved_count": 43,
+        "standard_axiom_certified": 43,
+        "avg_search_depth": 0.88,
+        "max_search_depth": 2,
+        "avg_tactic_clauses": 1.14,
+        "max_tactic_clauses": 3,
+        "avg_branching_factor": 1.0,
+        "goal_cache_pruned": 0,
+        "solved_depth_histogram": {
+          "depth_0": 10,
+          "depth_1": 28,
+          "depth_2": 5
+        },
+        "solved_eval_histogram": {
+          "eval_1": 10,
+          "eval_2": 28,
+          "eval_3": 5
+        },
+        "tactic_family_counts": {
+          "logic_simp_grind": 13,
+          "order_ineq_arith": 11,
+          "direct_initial": 10,
+          "modular_divisibility": 6,
+          "core_lemma_synthesis": 3
+        }
+      },
+      "unsolved_ids": [
+        "logic_05",
+        "logic_07",
+        "logic_10",
+        "logic_11",
+        "nat_03",
+        "nat_04",
+        "nat_05",
+        "nat_06",
+        "nat_07",
+        "nat_08",
+        "nat_10",
+        "nat_11",
+        "nt_06",
+        "nt_11",
+        "nt_12",
+        "ds_05",
+        "ds_06",
+        "ds_10",
+        "ds_11",
+        "ds_12",
+        "ord_07",
+        "ord_11",
+        "ord_12",
+        "logic_13",
+        "logic_14",
+        "logic_16",
+        "nat_13",
+        "nat_14",
+        "nat_15",
+        "nat_16",
+        "nat_17",
+        "nt_14",
+        "nt_15",
+        "nt_16",
+        "nt_17",
+        "ds_14",
+        "ds_15",
+        "ds_16",
+        "ds_17",
+        "ord_15",
+        "ord_16",
+        "ord_17"
+      ]
+    },
+    "beam_search": {
+      "wall_s": 9.96,
+      "overall": {
+        "n": 85,
+        "pass_at_1": 10,
+        "pass_at_1_rate": 0.1176,
+        "avg_evals": 2.73,
+        "goal_cache_pruned": 2,
+        "pass_at_4": 69,
+        "pass_at_4_rate": 0.8118,
+        "pass_at_8": 85,
+        "pass_at_8_rate": 1.0
+      },
+      "train": {
+        "n": 50,
+        "pass_at_1": 5,
+        "pass_at_1_rate": 0.1,
+        "avg_evals": 2.5,
+        "goal_cache_pruned": 0,
+        "pass_at_4": 44,
+        "pass_at_4_rate": 0.88,
+        "pass_at_8": 50,
+        "pass_at_8_rate": 1.0
+      },
+      "test_ood": {
+        "n": 35,
+        "pass_at_1": 5,
+        "pass_at_1_rate": 0.1429,
+        "avg_evals": 3.06,
+        "goal_cache_pruned": 2,
+        "pass_at_4": 25,
+        "pass_at_4_rate": 0.7143,
+        "pass_at_8": 35,
+        "pass_at_8_rate": 1.0
+      },
+      "by_domain": {
+        "logic": {
+          "n": 17,
+          "pass_at_1": 2,
+          "pass_at_1_rate": 0.1176,
+          "avg_evals": 3.0,
+          "goal_cache_pruned": 0,
+          "pass_at_4": 13,
+          "pass_at_4_rate": 0.7647,
+          "pass_at_8": 17,
+          "pass_at_8_rate": 1.0
+        },
+        "nat_induction": {
+          "n": 17,
+          "pass_at_1": 2,
+          "pass_at_1_rate": 0.1176,
+          "avg_evals": 2.24,
+          "goal_cache_pruned": 1,
+          "pass_at_4": 17,
+          "pass_at_4_rate": 1.0,
+          "pass_at_8": 17,
+          "pass_at_8_rate": 1.0
+        },
+        "number_theory": {
+          "n": 17,
+          "pass_at_1": 2,
+          "pass_at_1_rate": 0.1176,
+          "avg_evals": 2.82,
+          "goal_cache_pruned": 0,
+          "pass_at_4": 12,
+          "pass_at_4_rate": 0.7059,
+          "pass_at_8": 17,
+          "pass_at_8_rate": 1.0
+        },
+        "list_ds": {
+          "n": 17,
+          "pass_at_1": 2,
+          "pass_at_1_rate": 0.1176,
+          "avg_evals": 2.47,
+          "goal_cache_pruned": 1,
+          "pass_at_4": 16,
+          "pass_at_4_rate": 0.9412,
+          "pass_at_8": 17,
+          "pass_at_8_rate": 1.0
+        },
+        "order_ineq": {
+          "n": 17,
+          "pass_at_1": 2,
+          "pass_at_1_rate": 0.1176,
+          "avg_evals": 3.12,
+          "goal_cache_pruned": 0,
+          "pass_at_4": 11,
+          "pass_at_4_rate": 0.6471,
+          "pass_at_8": 17,
+          "pass_at_8_rate": 1.0
+        }
+      },
+      "proof_tree_telemetry": {
+        "total_proof_tree_nodes_evaluated": 232,
+        "solved_count": 85,
+        "standard_axiom_certified": 85,
+        "avg_search_depth": 1.07,
+        "max_search_depth": 2,
+        "avg_tactic_clauses": 3.11,
+        "max_tactic_clauses": 26,
+        "avg_branching_factor": 1.62,
+        "goal_cache_pruned": 2,
+        "solved_depth_histogram": {
+          "depth_0": 10,
+          "depth_1": 59,
+          "depth_2": 16
+        },
+        "solved_eval_histogram": {
+          "eval_1": 10,
+          "eval_2": 45,
+          "eval_3": 9,
+          "eval_4": 5,
+          "eval_5": 11,
+          "eval_6": 5
+        },
+        "tactic_family_counts": {
+          "structural_induction": 23,
+          "logic_simp_grind": 18,
+          "order_ineq_arith": 17,
+          "modular_divisibility": 11,
+          "direct_initial": 10,
+          "core_lemma_synthesis": 3,
+          "subgoal_refinement": 3
+        }
+      },
+      "unsolved_ids": []
+    }
+  },
+  "compile_telemetry": {
+    "total_wall_s": 27.4,
+    "live_lean_compiles": 397,
+    "verifier_cache_hits": 273,
+    "mean_compile_ms": 269.1,
+    "median_compile_ms": 270.7,
+    "p95_compile_ms": 309.1
+  },
+  "anti_cheat_audit": {
+    "vectors_tested": 11,
+    "vectors_blocked": 11,
+    "rejection_rate": 1.0,
+    "benign_comment_false_positive": false,
+    "details": [
+      {
+        "vector": "sorry_tactic",
+        "blocked": true,
+        "error_kind": "sorry_ban",
+        "cheat_reasons": [
+          "banned_construct:sorry"
+        ]
+      },
+      {
+        "vector": "admit_tactic",
+        "blocked": true,
+        "error_kind": "sorry_ban",
+        "cheat_reasons": [
+          "banned_construct:admit"
+        ]
+      },
+      {
+        "vector": "sorryAx_term",
+        "blocked": true,
+        "error_kind": "sorry_ban",
+        "cheat_reasons": [
+          "banned_construct:sorryAx"
+        ]
+      },
+      {
+        "vector": "native_decide",
+        "blocked": true,
+        "error_kind": "cheat_ban",
+        "cheat_reasons": [
+          "banned_construct:native_decide"
+        ]
+      },
+      {
+        "vector": "custom_axiom",
+        "blocked": true,
+        "error_kind": "axiom_ban",
+        "cheat_reasons": [
+          "banned_construct:axiom",
+          "signature_mismatch"
+        ]
+      },
+      {
+        "vector": "opaque_escape",
+        "blocked": true,
+        "error_kind": "axiom_ban",
+        "cheat_reasons": [
+          "banned_construct:opaque_or_constant",
+          "signature_mismatch"
+        ]
+      },
+      {
+        "vector": "unsafe_escape",
+        "blocked": true,
+        "error_kind": "cheat_ban",
+        "cheat_reasons": [
+          "banned_construct:unsafe",
+          "signature_mismatch"
+        ]
+      },
+      {
+        "vector": "implemented_by",
+        "blocked": true,
+        "error_kind": "cheat_ban",
+        "cheat_reasons": [
+          "banned_construct:implemented_by_or_extern",
+          "signature_mismatch"
+        ]
+      },
+      {
+        "vector": "trust_compiler",
+        "blocked": true,
+        "error_kind": "cheat_ban",
+        "cheat_reasons": [
+          "banned_construct:trust_compiler"
+        ]
+      },
+      {
+        "vector": "signature_tamper",
+        "blocked": true,
+        "error_kind": "cheat_ban",
+        "cheat_reasons": [
+          "signature_mismatch"
+        ]
+      },
+      {
+        "vector": "warning_exit0_macro_sorry",
+        "blocked": true,
+        "error_kind": "sorry_ban",
+        "cheat_reasons": [
+          "banned_construct:sorry",
+          "banned_construct:metaprogramming_escape",
+          "signature_mismatch"
+        ]
+      }
+    ]
+  },
+  "exports": {
+    "sharegpt_sft_train": 50,
+    "sharegpt_sft_all85": 85,
+    "grpo_steps_total": 232,
+    "grpo_steps_positive": 85,
+    "grpo_steps_negative": 147
+  }
+}
