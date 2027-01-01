@@ -50,9 +50,9 @@ Offline pure-Lean-4 (`Init`-only, zero Mathlib) **85-theorem** formal proving be
   - Pre-screens LLM candidates against banned cheat tokens prior to compilation and falls back seamlessly to deterministic live Lean `4.36.0` beam search when offline.
 - **MVP Harness (`src/lean4_repair_harness.py`, `benchmarks/run_repair_ablation.py`)**: 20-theorem baseline harness (`20/20`) retained alongside the 85-theorem Pro suite.
 
-## Verified Live Lean v4.36.0 85-Theorem Ablation Results
+## Verified Live Lean v4.36.0 85-Theorem Ablation Results (`Deterministic Heuristic Proposer Baseline`)
 
-*Measured live against `Lean v4.36.0` (`397` live compiles, `273` cache hits, `median 270.7 ms`, `p95 309.1 ms`, `wall 27.4 s`, `11/11` anti-cheat blocked, `85/85` kernel standard-axiom certified) using zero-leakage deterministic symbolic tactic synthesis (zero problem-ID lookup; neural `Qwen3.5-4B` proposals attach via `OpenAICompatibleTacticProposer`):*
+*Measured live against `Lean v4.36.0` (`397` live compiles, `273` cache hits, `median 270.7 ms`, `p95 309.1 ms`, `wall 27.4 s`, `11/11` anti-cheat blocked, `85/85` kernel standard-axiom certified) using **`Deterministic Heuristic Proposer Baseline (0 live LLM calls; avg_depth=1.07)`** -- **not** neural `Qwen3.5-4B` results. Neural `Qwen3.5-4B` proposals attach via `OpenAICompatibleTacticProposer` when an endpoint is configured:*
 
 | Strategy (Budget) | Train (50) | Held-Out OOD Test (35) | Overall (85) | Avg Evals | Goal-Cache Pruned |
 |---|---:|---:|---:|---:|---:|
@@ -64,6 +64,19 @@ Offline pure-Lean-4 (`Init`-only, zero Mathlib) **85-theorem** formal proving be
 - **Proof-Tree & Tactic-Depth Telemetry (`beam_search`)**: `232` proof-tree nodes evaluated, `avg_search_depth=1.07` (`depth_0: 10`, `depth_1: 59`, `depth_2: 16`), `avg_tactic_clauses=3.11` (`max=26`), `avg_branching_factor=1.62`, tactic families: `structural_induction (23)`, `logic_simp_grind (18)`, `order_ineq_arith (17)`, `modular_divisibility (11)`, `direct_initial (10)`, `core_lemma_synthesis (3)`, `subgoal_refinement (3)`.
 - **Anti-Cheat Audit**: `11/11` (`100.0%`) live Lean v4.36.0 vectors rejected (`0` comment false positives), `85/85` theorems kernel-verified with `axioms <= {propext, Classical.choice, Quot.sound}`.
 - **Training Exports (`outputs/lean4_pro/`)**: `50` train / `85` all-theorem ShareGPT SFT trajectories + `232` GRPO verifier-rewarded steps (`85` positive, `147` negative) formatted for `Qwen3.5-4B`.
+
+## Non-Saturated Hard-12 Challenge Suite (`v0.2.1`, `src/lean4_pro/hard_challenge_suite.py`)
+
+To guard against saturation on the 85-theorem suite, `v0.2.1` adds **12 harder `Init`-only Lean `4.36.0` theorems** across all 5 domains (`12/12` gold proofs kernel-verified with `#print axioms <= {propext, Classical.choice, Quot.sound}`). Under the same **`Deterministic Heuristic Proposer Baseline (0 live LLM calls)`**, the suite is genuinely **non-saturated** (`benchmarks/lean4_pro_hard12_report.json`):
+
+| Strategy (Budget) | Hard-12 Solved | Solve Rate | Unsolved by Heuristic |
+|---|---:|---:|---|
+| `single_shot` (`pass@1`) | `0/12` | `0.0%` | all 12 |
+| `multiturn_repair` (`pass@4`) | `0/12` | `0.0%` | all 12 |
+| `beam_search` (`pass@4`) | `5/12` | `41.7%` | 7 remaining |
+| **`beam_search` (`pass@8`)** | **`9/12`** | **`75.0%`** | `hard_nt_02_odd_sq_mod8`, `hard_list_01_myrev_invol`, `hard_list_03_btree_nodes_bound` |
+
+The 3 remaining unsolved proofs require explicit auxiliary lemma synthesis (`myRev` append lemma), multi-case modular decomposition mod 8, or monotonicity-bounded exponential induction -- cleanly isolating the headroom for live neural proposers (`Qwen3.5-4B`).
 
 ## Plugging In `Qwen3.5-4B` (OpenAI-Compatible Server)
 
@@ -95,12 +108,13 @@ trajs = solve_batch_parallel(
 bash verify_all.sh
 ```
 
-Or step-by-step (ensure Lean `4.36.0` is on `PATH`, e.g. `$HOME/.elan/toolchains/leanprover--lean4---v4.36.0/bin`):
+Or step-by-step (ensure Lean `4.36.0` is on `PATH`, e.g. `export PATH="$HOME/.elan/toolchains/leanprover--lean4---v4.36.0/bin:$PATH"` or `elan default leanprover/lean4:v4.36.0`; in minimal Docker containers without the Lean binary, `11` live-Lean tests in the original 23-test suite cleanly `skipif`):
 
 ```bash
 python3 -m pytest -v
 python3 benchmarks/run_repair_ablation.py
 python3 benchmarks/run_lean4_pro_ablation.py --suite 85 --workers 4
+python3 benchmarks/run_hard_challenge_eval.py --workers 4
 ```
 
 ## License

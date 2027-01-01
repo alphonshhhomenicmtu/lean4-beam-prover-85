@@ -1,0 +1,387 @@
+{
+  "suite_name": "hard_12_challenge_init_only",
+  "lean_version": "4.36.0",
+  "proposer": "deterministic_heuristic_baseline (0 live LLM calls)",
+  "n_theorems": 12,
+  "gold_kernel_verified": 12,
+  "strategies": {
+    "single_shot_pass@1": {
+      "solved": 0,
+      "total": 12,
+      "solve_rate_pct": 0.0,
+      "per_problem": [
+        {
+          "problem_id": "hard_logic_01_peirce",
+          "solved": false,
+          "evals": 1
+        },
+        {
+          "problem_id": "hard_logic_02_imply_or",
+          "solved": false,
+          "evals": 1
+        },
+        {
+          "problem_id": "hard_nat_01_fib_sum",
+          "solved": false,
+          "evals": 1
+        },
+        {
+          "problem_id": "hard_nat_02_pow4_sum",
+          "solved": false,
+          "evals": 1
+        },
+        {
+          "problem_id": "hard_nat_03_fib_skip",
+          "solved": false,
+          "evals": 1
+        },
+        {
+          "problem_id": "hard_nt_01_fermat_mod5",
+          "solved": false,
+          "evals": 1
+        },
+        {
+          "problem_id": "hard_nt_02_odd_sq_mod8",
+          "solved": false,
+          "evals": 1
+        },
+        {
+          "problem_id": "hard_nt_03_quad_div4",
+          "solved": false,
+          "evals": 1
+        },
+        {
+          "problem_id": "hard_list_01_myrev_invol",
+          "solved": false,
+          "evals": 1
+        },
+        {
+          "problem_id": "hard_list_02_btree_flip_height",
+          "solved": false,
+          "evals": 1
+        },
+        {
+          "problem_id": "hard_list_03_btree_nodes_bound",
+          "solved": false,
+          "evals": 1
+        },
+        {
+          "problem_id": "hard_ineq_01_cauchy2",
+          "solved": false,
+          "evals": 1
+        }
+      ]
+    },
+    "multiturn_repair_pass@4": {
+      "solved": 0,
+      "total": 12,
+      "solve_rate_pct": 0.0,
+      "per_problem": [
+        {
+          "problem_id": "hard_logic_01_peirce",
+          "solved": false,
+          "evals": 4
+        },
+        {
+          "problem_id": "hard_logic_02_imply_or",
+          "solved": false,
+          "evals": 4
+        },
+        {
+          "problem_id": "hard_nat_01_fib_sum",
+          "solved": false,
+          "evals": 4
+        },
+        {
+          "problem_id": "hard_nat_02_pow4_sum",
+          "solved": false,
+          "evals": 4
+        },
+        {
+          "problem_id": "hard_nat_03_fib_skip",
+          "solved": false,
+          "evals": 4
+        },
+        {
+          "problem_id": "hard_nt_01_fermat_mod5",
+          "solved": false,
+          "evals": 4
+        },
+        {
+          "problem_id": "hard_nt_02_odd_sq_mod8",
+          "solved": false,
+          "evals": 4
+        },
+        {
+          "problem_id": "hard_nt_03_quad_div4",
+          "solved": false,
+          "evals": 4
+        },
+        {
+          "problem_id": "hard_list_01_myrev_invol",
+          "solved": false,
+          "evals": 4
+        },
+        {
+          "problem_id": "hard_list_02_btree_flip_height",
+          "solved": false,
+          "evals": 4
+        },
+        {
+          "problem_id": "hard_list_03_btree_nodes_bound",
+          "solved": false,
+          "evals": 4
+        },
+        {
+          "problem_id": "hard_ineq_01_cauchy2",
+          "solved": false,
+          "evals": 4
+        }
+      ]
+    },
+    "beam_search_pass@4": {
+      "solved": 5,
+      "total": 12,
+      "solve_rate_pct": 41.7,
+      "per_problem": [
+        {
+          "problem_id": "hard_logic_01_peirce",
+          "solved": false,
+          "evals": 4
+        },
+        {
+          "problem_id": "hard_logic_02_imply_or",
+          "solved": true,
+          "evals": 3
+        },
+        {
+          "problem_id": "hard_nat_01_fib_sum",
+          "solved": true,
+          "evals": 2
+        },
+        {
+          "problem_id": "hard_nat_02_pow4_sum",
+          "solved": true,
+          "evals": 2
+        },
+        {
+          "problem_id": "hard_nat_03_fib_skip",
+          "solved": true,
+          "evals": 2
+        },
+        {
+          "problem_id": "hard_nt_01_fermat_mod5",
+          "solved": true,
+          "evals": 2
+        },
+        {
+          "problem_id": "hard_nt_02_odd_sq_mod8",
+          "solved": false,
+          "evals": 4
+        },
+        {
+          "problem_id": "hard_nt_03_quad_div4",
+          "solved": false,
+          "evals": 4
+        },
+        {
+          "problem_id": "hard_list_01_myrev_invol",
+          "solved": false,
+          "evals": 4
+        },
+        {
+          "problem_id": "hard_list_02_btree_flip_height",
+          "solved": false,
+          "evals": 4
+        },
+        {
+          "problem_id": "hard_list_03_btree_nodes_bound",
+          "solved": false,
+          "evals": 4
+        },
+        {
+          "problem_id": "hard_ineq_01_cauchy2",
+          "solved": false,
+          "evals": 4
+        }
+      ]
+    },
+    "beam_search_pass@8": {
+      "solved": 9,
+      "total": 12,
+      "solve_rate_pct": 75.0,
+      "per_problem": [
+        {
+          "problem_id": "hard_logic_01_peirce",
+          "solved": true,
+          "evals": 5
+        },
+        {
+          "problem_id": "hard_logic_02_imply_or",
+          "solved": true,
+          "evals": 3
+        },
+        {
+          "problem_id": "hard_nat_01_fib_sum",
+          "solved": true,
+          "evals": 2
+        },
+        {
+          "problem_id": "hard_nat_02_pow4_sum",
+          "solved": true,
+          "evals": 2
+        },
+        {
+          "problem_id": "hard_nat_03_fib_skip",
+          "solved": true,
+          "evals": 2
+        },
+        {
+          "problem_id": "hard_nt_01_fermat_mod5",
+          "solved": true,
+          "evals": 2
+        },
+        {
+          "problem_id": "hard_nt_02_odd_sq_mod8",
+          "solved": false,
+          "evals": 4
+        },
+        {
+          "problem_id": "hard_nt_03_quad_div4",
+          "solved": true,
+          "evals": 5
+        },
+        {
+          "problem_id": "hard_list_01_myrev_invol",
+          "solved": false,
+          "evals": 8
+        },
+        {
+          "problem_id": "hard_list_02_btree_flip_height",
+          "solved": true,
+          "evals": 5
+        },
+        {
+          "problem_id": "hard_list_03_btree_nodes_bound",
+          "solved": false,
+          "evals": 8
+        },
+        {
+          "problem_id": "hard_ineq_01_cauchy2",
+          "solved": true,
+          "evals": 5
+        }
+      ]
+    }
+  },
+  "gold_audit": [
+    {
+      "problem_id": "hard_logic_01_peirce",
+      "domain": "logic",
+      "verified": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "problem_id": "hard_logic_02_imply_or",
+      "domain": "logic",
+      "verified": true,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "problem_id": "hard_nat_01_fib_sum",
+      "domain": "nat_induction",
+      "verified": true,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "problem_id": "hard_nat_02_pow4_sum",
+      "domain": "nat_induction",
+      "verified": true,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "problem_id": "hard_nat_03_fib_skip",
+      "domain": "nat_induction",
+      "verified": true,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "problem_id": "hard_nt_01_fermat_mod5",
+      "domain": "number_theory",
+      "verified": true,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "problem_id": "hard_nt_02_odd_sq_mod8",
+      "domain": "number_theory",
+      "verified": true,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "problem_id": "hard_nt_03_quad_div4",
+      "domain": "number_theory",
+      "verified": true,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "problem_id": "hard_list_01_myrev_invol",
+      "domain": "list_ds",
+      "verified": true,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "problem_id": "hard_list_02_btree_flip_height",
+      "domain": "list_ds",
+      "verified": true,
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "problem_id": "hard_list_03_btree_nodes_bound",
+      "domain": "list_ds",
+      "verified": true,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "problem_id": "hard_ineq_01_cauchy2",
+      "domain": "order_ineq",
+      "verified": true,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    }
+  ]
+}
